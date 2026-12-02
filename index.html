@@ -102,7 +102,6 @@ body.gl .me{color:#fff6e6}
  <p class="sub">A private place for two.</p>
  <input class="field" type="text" id="name" placeholder="Your name" autocomplete="off" autocapitalize="words" maxlength="20">
  <input class="field" type="password" id="pw" placeholder="Shared passphrase" autocomplete="off">
- <label class="rem"><input type="checkbox" id="rem" checked> Remember me on this phone</label>
  <button class="btn" id="go">Enter</button>
  <div id="err"></div>
  <div class="fine">Use the same passphrase (12+ characters) on both phones. Messages are encrypted on your phone and only the two of you can read them.</div>
@@ -186,10 +185,10 @@ async function sendVoice(a,d,mt){const m={id:hex(crypto.getRandomValues(new Uint
  try{const r=await fetch(SRV+topic,{method:"POST",body:await seal({...m,a})});if(!r.ok)throw 0;await send(CALL)}
  catch(e){$("st").textContent="Voice message not sent. Try again.";$("st").className="off"}}
 async function start(name,pw,remember){$("err").textContent="Securing…";await derive(pw);me=name;
- if(remember)localStorage.setItem("cred",JSON.stringify({name,pw}));
+
  hist=await loadHist();hist.forEach(m=>seen.add(m.id));
  $("login").style.display="none";$("chat").style.display="flex";await render();$("msgs").scrollTop=$("msgs").scrollHeight;connect()}
-$("go").onclick=()=>{const n=$("name").value.trim(),p=$("pw").value;if(!n||p.length<12){$("err").textContent="Enter your name and a passphrase of 12+ characters.";return}start(n,p,$("rem").checked)};
+$("go").onclick=()=>{const n=$("name").value.trim(),p=$("pw").value;if(!n||p.length<12){$("err").textContent="Enter your name and a passphrase of 12+ characters.";return}start(n,p,false)};
 $("pw").onkeydown=e=>{if(e.key==="Enter")$("go").click()};
 $("f").onsubmit=e=>{e.preventDefault();const v=$("t").value.trim();if(!v)return;$("t").value="";$("t").style.height="auto";$("f").classList.remove("typing");send(v)};
 $("t").oninput=function(){this.style.height="auto";this.style.height=Math.min(this.scrollHeight,120)+"px";$("f").classList.toggle("typing",!!this.value.trim())};
@@ -197,11 +196,12 @@ $("t").onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey&&!/iPhone|iPad/.test(naviga
 $("mic").onclick=startRec;$("rc").onclick=()=>stopRec(false);$("rs").onclick=()=>stopRec(true);
 $("mb").onclick=e=>{e.stopPropagation();$("menu").classList.toggle("open")};
 document.addEventListener("click",e=>{if(!$("menu").contains(e.target))$("menu").classList.remove("open")});
-$("wipe").onclick=()=>{if(!confirm("Erase all messages on this phone and sign out?"))return;const th=localStorage.getItem("theme");localStorage.clear();try{indexedDB.deleteDatabase("ss-voice")}catch(e){}if(th)localStorage.setItem("theme",th);location.reload()};
+$("wipe").onclick=()=>{if(!confirm("Erase all messages on this phone and sign out?"))return;Object.keys(localStorage).filter(k=>k==="cred"||k==="pal"||k==="theme"||k.indexOf("hist-")===0).forEach(k=>localStorage.removeItem(k));try{indexedDB.deleteDatabase("ss-voice")}catch(e){}location.reload()};
 (()=>{const p=new URLSearchParams(location.search).get("p")||"navy";if(p!=="warm")document.body.dataset.pal="navy";localStorage.setItem("pal",p)})();
 (()=>{const t=$("th"),a=false;t.checked=a;document.body.dataset.th=a?"day":"night";
  t.onchange=()=>{document.body.dataset.th=t.checked?"day":"night";localStorage.setItem("theme",t.checked?"day":"night")}})();
-(async()=>{const c=localStorage.getItem("cred");if(c){try{const o=JSON.parse(c);await start(o.name,o.pw,true);return}catch(e){}}$("login").style.display="flex"})();
+try{localStorage.removeItem("cred")}catch(e){}
+$("login").style.display="flex";
 
 
 const VS=`#version 300 es
