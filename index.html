@@ -87,9 +87,12 @@ body[data-th=day] #rec{background:rgba(250,243,230,.96)}
 body[data-th=day][data-pal=navy]{--bg:#e8ecf5;--tx:#1b2240;--mut:#6a7290;--acc:#9a6a28;--glass:rgba(255,255,255,.45);--glass2:rgba(255,255,255,.18);--edge:rgba(255,255,255,.95);--edge2:rgba(255,255,255,.4);--in:rgba(255,255,255,.6);--me1:rgba(190,140,56,.92);--me2:rgba(150,104,38,.88);--them:rgba(255,255,255,.68)}
 body[data-th=day][data-pal=navy] #sky{background:radial-gradient(80% 50% at 80% 8%,rgba(255,225,160,.55),transparent 70%),radial-gradient(70% 45% at 0% 100%,rgba(170,190,240,.6),transparent 70%),linear-gradient(180deg,#eef1f9,#dfe5f3)}
 body.gl #sky{background:#000}
-body.gl .glass{background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}
-body.gl .me,body.gl .them{background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}
+
+
 body.gl .me{color:#fff6e6}
+#bar,#f{background:linear-gradient(135deg,rgba(24,34,78,.62),rgba(10,16,44,.55))!important}
+#msgs{-webkit-mask-image:none}
+.m{text-shadow:none}
 </style>
 </head>
 <body data-th="night">
@@ -310,10 +313,10 @@ void main(){
  document.body.classList.add("gl");
  let W,H,sc,day=0,navy=0,t0=performance.now(),vis=true;
  function meas(){const r=cv.getBoundingClientRect();return [r.width||innerWidth,r.height||innerHeight,r.left,r.top]}
- let ox=0,oy=0,qs=1,lastF=0,ema=33,slow=0;const tb=document.getElementById("t");function size(){const m=meas();W=m[0];H=m[1];ox=m[2];oy=m[3];const dpr=devicePixelRatio||1;sc=Math.min(dpr,2,Math.sqrt(5.2e5/(W*H)))*qs;cv.width=Math.round(W*sc);cv.height=Math.round(H*sc);gl.viewport(0,0,cv.width,cv.height)}
+ let ox=0,oy=0,qs=1,lastF=0,ema=33,slow=0;const tb=document.getElementById("t");function size(){const m=meas();W=m[0];H=m[1];ox=m[2];oy=m[3];const dpr=devicePixelRatio||1;sc=Math.min(dpr,2,Math.sqrt(8e5/(W*H)))*qs;cv.width=Math.round(W*sc);cv.height=Math.round(H*sc);gl.viewport(0,0,cv.width,cv.height)}
  size();addEventListener("resize",size);if(window.visualViewport)visualViewport.addEventListener("resize",size);document.addEventListener("visibilitychange",()=>{vis=!document.hidden;if(vis)requestAnimationFrame(frame)});
  const RR=new Float32Array(24*4),KK=new Float32Array(24*2);
- function rects(){let n=0;const add=(el,rad,kind)=>{if(!el||n>=24)return;const r=el.getBoundingClientRect();if(r.width<2||r.height<2||r.bottom<-30||r.top>H+30)return;
+ function rects(){return 0;let n=0;const add=(el,rad,kind)=>{if(!el||n>=24)return;const r=el.getBoundingClientRect();if(r.width<2||r.height<2||r.bottom<-30||r.top>H+30)return;
    RR[n*4]=r.left-ox;RR[n*4+1]=r.top-oy;RR[n*4+2]=r.width;RR[n*4+3]=r.height;KK[n*2]=Math.min(rad<0?r.height/2:rad,r.height/2,r.width/2);KK[n*2+1]=kind;n++};
   const card=document.querySelector(".card");if($("login").style.display==="flex")add(card,34,0);
   if($("chat").style.display==="flex"){const ms=document.querySelectorAll("#msgs .m");const arr=[];ms.forEach(m=>{const r=m.getBoundingClientRect();if(r.bottom>-30&&r.top<H+30)arr.push(m)});
