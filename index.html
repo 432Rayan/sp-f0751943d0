@@ -22,10 +22,10 @@ body[data-pal=navy] .tg i{background:linear-gradient(160deg,#0a1030,#1d2a5a)}
 body[data-pal=navy] #rec{background:rgba(6,10,30,.95)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Arabic",system-ui,sans-serif;overscroll-behavior:none;-webkit-font-smoothing:antialiased;transition:background .6s}
-#sky{position:fixed;inset:0;overflow:hidden;background:radial-gradient(80% 50% at 80% 8%,rgba(150,105,50,.20),transparent 70%),radial-gradient(70% 45% at 0% 100%,rgba(90,60,35,.22),transparent 70%),radial-gradient(100% 70% at 50% 40%,#16110d,var(--bg))}
+#sky{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;overflow:hidden;z-index:0;background:radial-gradient(80% 50% at 80% 8%,rgba(150,105,50,.20),transparent 70%),radial-gradient(70% 45% at 0% 100%,rgba(90,60,35,.22),transparent 70%),radial-gradient(100% 70% at 50% 40%,#16110d,var(--bg))}
 body[data-th=day] #sky{background:radial-gradient(80% 50% at 80% 8%,rgba(255,215,150,.65),transparent 70%),radial-gradient(70% 45% at 0% 100%,rgba(230,190,150,.55),transparent 70%),linear-gradient(180deg,#f3ead9,#e6dac6)}
 #gl{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
-#login,#chat{position:fixed;inset:0;display:none;flex-direction:column}
+#login,#chat{position:fixed;left:0;top:0;width:100%;height:100vh;height:100dvh;display:none;flex-direction:column;z-index:2}
 #login{justify-content:center;align-items:center;padding:28px}
 .glass{position:relative;background:linear-gradient(135deg,var(--glass),var(--glass2));-webkit-backdrop-filter:blur(10px) saturate(125%);backdrop-filter:blur(10px) saturate(125%);box-shadow:inset 0 1px 1px var(--edge),inset 0 0 0 1px var(--edge2),inset 0 0 22px rgba(255,240,215,.05),0 16px 40px var(--shadow)}
 .card{width:100%;max-width:360px;padding:34px 26px 26px;border-radius:34px;display:flex;flex-direction:column;gap:14px;text-align:center}
@@ -58,11 +58,11 @@ label.rem input{accent-color:#b88a40}
 .tg i:before{content:"";position:absolute;top:4px;left:4px;width:22px;height:22px;border-radius:50%;background:#f1e7d4;box-shadow:inset -4px -2px 0 #cdbd9d,0 0 10px rgba(255,235,200,.55);transition:transform .45s cubic-bezier(.6,-.3,.3,1.3),background .45s,box-shadow .45s}
 .tg input:checked+i{background:linear-gradient(160deg,#f2d29a,#f7e7c8)}
 .tg input:checked+i:before{transform:translateX(22px);background:#ffc766;box-shadow:0 0 0 4px rgba(255,199,102,.3),0 0 14px rgba(255,190,90,.8)}
-#msgs{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:calc(max(8px,env(safe-area-inset-top)) + 76px) 14px 92px;display:flex;flex-direction:column;gap:3px}
+#msgs{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:calc(max(8px,env(safe-area-inset-top)) + 76px) 14px 92px;display:flex;flex-direction:column;gap:7px}
 .day{align-self:center;font-size:12px;color:var(--mut);margin:14px 0 8px;letter-spacing:.3px}
-.m{max-width:80%;padding:9px 14px 6px;border-radius:21px;line-height:1.45;font-size:16.5px;white-space:pre-wrap;word-wrap:break-word;unicode-bidi:plaintext;animation:in .2s ease;position:relative}
+.m{max-width:80%;padding:10px 15px 8px;text-shadow:0 1px 2px rgba(0,0,0,.35);border-radius:21px;line-height:1.45;font-size:16.5px;white-space:pre-wrap;word-wrap:break-word;unicode-bidi:plaintext;animation:in .2s ease;position:relative}
 @keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.m small{display:block;font-size:10.5px;opacity:.6;margin-top:2px;text-align:end}
+.m small{display:block;font-size:10.5px;opacity:.7;margin-top:3px;line-height:1.2;text-align:end}
 .me{align-self:flex-end;background:linear-gradient(135deg,var(--me1),var(--me2));color:#fff6e6;border-bottom-right-radius:7px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 1px 1px rgba(255,235,200,.5),0 6px 18px var(--shadow)}
 .them{align-self:flex-start;background:var(--them);border-bottom-left-radius:7px;-webkit-backdrop-filter:blur(10px) saturate(125%);backdrop-filter:blur(10px) saturate(125%);box-shadow:inset 0 1px 1px var(--edge),inset 0 0 0 1px var(--edge2),0 6px 18px var(--shadow)}
 .empty{margin:auto;text-align:center;color:var(--tx);font-size:17px;line-height:1.7}
@@ -275,7 +275,7 @@ vec3 scene(vec2 p){
  return saturn(p,col);}
 float sdR(vec2 p,vec4 r,float rad){vec2 q=abs(p-(r.xy+r.zw*.5))-r.zw*.5+rad;return length(max(q,0.))+min(max(q.x,q.y),0.)-rad;}
 void main(){
- vec2 p=vec2(gl_FragCoord.x,uRes.y-gl_FragCoord.y)*(uSize.x/uRes.x);
+ vec2 p=vec2(gl_FragCoord.x*uSize.x/uRes.x,(uRes.y-gl_FragCoord.y)*uSize.y/uRes.y);
  vec3 col=scene(p);
  for(int i=0;i<24;i++){if(i>=uN)break;vec4 r=uR[i];float rad=uK[i].x,kind=uK[i].y;float d=sdR(p,r,rad);if(d>26.)continue;
   if(d>0.){col*=1.-.30*exp(-d/10.)*(1.-uDay*.55);continue;}
@@ -309,18 +309,19 @@ void main(){
  const U=n=>gl.getUniformLocation(pr,n),uS=U("uSize"),uRs=U("uRes"),uT=U("uT"),uD=U("uDay"),uNv=U("uNavy"),uRp=U("uRp"),uC=U("uC"),uN=U("uN"),uR=U("uR[0]"),uK=U("uK[0]");
  document.body.classList.add("gl");
  let W,H,sc,day=0,navy=0,t0=performance.now(),vis=true;
- function size(){W=innerWidth;H=innerHeight;const dpr=devicePixelRatio||1;sc=Math.min(dpr,2,Math.sqrt(1.7e6/(W*H)));cv.width=Math.round(W*sc);cv.height=Math.round(H*sc);gl.viewport(0,0,cv.width,cv.height)}
- size();addEventListener("resize",size);document.addEventListener("visibilitychange",()=>{vis=!document.hidden;if(vis)requestAnimationFrame(frame)});
+ function meas(){const r=cv.getBoundingClientRect();return [r.width||innerWidth,r.height||innerHeight,r.left,r.top]}
+ let ox=0,oy=0,qs=1,lastF=0,ema=33,slow=0;const tb=document.getElementById("t");function size(){const m=meas();W=m[0];H=m[1];ox=m[2];oy=m[3];const dpr=devicePixelRatio||1;sc=Math.min(dpr,2,Math.sqrt(5.2e5/(W*H)))*qs;cv.width=Math.round(W*sc);cv.height=Math.round(H*sc);gl.viewport(0,0,cv.width,cv.height)}
+ size();addEventListener("resize",size);if(window.visualViewport)visualViewport.addEventListener("resize",size);document.addEventListener("visibilitychange",()=>{vis=!document.hidden;if(vis)requestAnimationFrame(frame)});
  const RR=new Float32Array(24*4),KK=new Float32Array(24*2);
  function rects(){let n=0;const add=(el,rad,kind)=>{if(!el||n>=24)return;const r=el.getBoundingClientRect();if(r.width<2||r.height<2||r.bottom<-30||r.top>H+30)return;
-   RR[n*4]=r.left;RR[n*4+1]=r.top;RR[n*4+2]=r.width;RR[n*4+3]=r.height;KK[n*2]=Math.min(rad<0?r.height/2:rad,r.height/2,r.width/2);KK[n*2+1]=kind;n++};
+   RR[n*4]=r.left-ox;RR[n*4+1]=r.top-oy;RR[n*4+2]=r.width;RR[n*4+3]=r.height;KK[n*2]=Math.min(rad<0?r.height/2:rad,r.height/2,r.width/2);KK[n*2+1]=kind;n++};
   const card=document.querySelector(".card");if($("login").style.display==="flex")add(card,34,0);
   if($("chat").style.display==="flex"){const ms=document.querySelectorAll("#msgs .m");const arr=[];ms.forEach(m=>{const r=m.getBoundingClientRect();if(r.bottom>-30&&r.top<H+30)arr.push(m)});
    arr.slice(-19).forEach(m=>add(m,21,m.classList.contains("me")?1:0));add($("bar"),-1,0);add($("f"),-1,0);if($("menu").classList.contains("open"))add($("menu"),24,0)}
   return n}
- function frame(now){if(!vis)return;const T=(now-t0)/1000,reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+ function frame(now){if(!vis)return;const typing=document.activeElement===tb;const minDt=typing?120:32;if(now-lastF<minDt){requestAnimationFrame(frame);return}const dtm=now-lastF;lastF=now;if(!typing&&dtm<400){ema=ema*.9+dtm*.1;if(ema>48&&qs>.56){if(++slow>6){qs*=.85;slow=0;ema=33;size()}}else slow=0}const T=(now-t0)/1000,reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
   const dd=document.body.dataset.th==="day"?1:0,nn=document.body.dataset.pal==="navy"?1:0;day+=(dd-day)*.08;navy+=(nn-navy)*.1;
-  const n=rects(),R=Math.min(W,H)*.265;
+  {const m=meas();if(Math.abs(m[0]-W)>.5||Math.abs(m[1]-H)>.5||Math.abs(m[2]-ox)>.5||Math.abs(m[3]-oy)>.5)size()}const n=rects(),R=Math.min(W,H)*.265;
   gl.uniform2f(uS,W,H);gl.uniform2f(uRs,cv.width,cv.height);gl.uniform1f(uT,reduce?0:T);gl.uniform1f(uD,day);gl.uniform1f(uNv,navy);gl.uniform1f(uRp,R);gl.uniform2f(uC,W*.70,H*.25);gl.uniform1i(uN,n);
   gl.uniform4fv(uR,RR);gl.uniform2fv(uK,KK);gl.drawArrays(gl.TRIANGLES,0,3);requestAnimationFrame(frame)}
  requestAnimationFrame(frame);window.__glFrame=frame})();
